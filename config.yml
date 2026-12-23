@@ -1,13 +1,12 @@
 title: Actividades de Delegaciones
 description: Crónicas y galería de actividades realizadas por nuestras delegaciones
-baseurl: "/ActividadesDeles" 
-
+baseurl: "/ActividadesDeles"
+repository: EstudiantesRSEF/ActividadesDeles # <-- Añade esta línea (ajusta el usuario/org si es otro)
 
 collections:
   actividades:
     output: true
     permalink: /actividades/:name/
-
 
 defaults:
   - scope:
