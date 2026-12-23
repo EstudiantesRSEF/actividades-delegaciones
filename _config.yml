@@ -1,7 +1,7 @@
 title: Actividades de Delegaciones
 description: Crónicas y galería de actividades realizadas por nuestras delegaciones
 baseurl: "/actividades-delegaciones"
-repository: EstudiantesRSEF/actividades-delegaciones # <-- Añade esta línea (ajusta el usuario/org si es otro)
+repository: EstudiantesRSEF/actividades-delegaciones
 
 collections:
   actividades:
