@@ -1,0 +1,32 @@
+---
+layout: default
+---
+
+<article class="bg-white p-4 p-md-5 rounded shadow-sm">
+  <a href="{{ '/' | relative_url }}" class="btn btn-sm btn-outline-secondary mb-4">&larr; Volver al listado</a>
+
+  <div class="mb-3">
+    <span class="badge bg-primary fs-6 me-2">{{ page.delegacion }}</span>
+    <span class="text-muted">Fecha: <strong>{{ page.fecha | date: "%d/%m/%Y" }}</strong></span>
+  </div>
+
+  <h1 class="display-6 fw-bold mb-4">{{ page.title }}</h1>
+  <hr>
+
+  <div class="fs-5 lh-base my-4">
+    {{ content }}
+  </div>
+
+  {% if page.fotos and page.fotos.size > 0 %}
+    <h3 class="h4 fw-bold mt-5 mb-3">Galería de fotografías</h3>
+    <div class="row g-3">
+      {% for foto in page.fotos %}
+        <div class="col-md-6">
+          <a href="{{ foto | relative_url }}" target="_blank">
+            <img src="{{ foto | relative_url }}" class="img-fluid rounded border shadow-sm" alt="{{ page.title }}" loading="lazy">
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+</article>

@@ -1,0 +1,17 @@
+title: Actividades de Delegaciones
+description: Crónicas y galería de actividades realizadas por nuestras delegaciones
+baseurl: "/ActividadesDeles" 
+
+
+collections:
+  actividades:
+    output: true
+    permalink: /actividades/:name/
+
+
+defaults:
+  - scope:
+      path: ""
+      type: "actividades"
+    values:
+      layout: "actividad"
