@@ -1,0 +1,152 @@
+﻿[
+    {
+        "name":  "Universidad Complutense de Madrid (UCM)",
+        "lat":  40.4531,
+        "lng":  -3.7267
+    },
+    {
+        "name":  "Universidad de Sevilla (US)",
+        "lat":  37.3891,
+        "lng":  -5.9845
+    },
+    {
+        "name":  "Universidad del PaÃ­s Vasco (UPV/EHU)",
+        "lat":  43.263,
+        "lng":  -2.935
+    },
+    {
+        "name":  "Universidad AutÃ³noma de Barcelona (UAB)",
+        "lat":  41.5016,
+        "lng":  2.1057
+    },
+    {
+        "name":  "Universidad de Zaragoza (UNIZAR)",
+        "lat":  41.6488,
+        "lng":  -0.8891
+    },
+    {
+        "name":  "Universidad de Murcia (UMU)",
+        "lat":  37.9922,
+        "lng":  -1.1307
+    },
+    {
+        "name":  "Universidad de Alicante (UA)",
+        "lat":  38.3452,
+        "lng":  -0.4907
+    },
+    {
+        "name":  "Universidad Antonio de Nebrija (UANE)",
+        "lat":  40.4297,
+        "lng":  -3.71306
+    },
+    {
+        "name":  "Universidad de Barcelona (UB)",
+        "lat":  41.3879,
+        "lng":  2.1662
+    },
+    {
+        "name":  "Universidad AutÃ³noma de Madrid (UAM)",
+        "lat":  40.5496,
+        "lng":  -3.6922
+    },
+    {
+        "name":  "Universidad de Oviedo (UniOvi)",
+        "lat":  43.3619,
+        "lng":  -5.845
+    },
+    {
+        "name":  "Universidad de Valladolid (UVA)",
+        "lat":  41.6521,
+        "lng":  -4.7245
+    },
+    {
+        "name":  "Universidad de Valencia (UV)",
+        "lat":  39.4699,
+        "lng":  -0.3752
+    },
+    {
+        "name":  "Universidad de Granada (UGR)",
+        "lat":  37.1765,
+        "lng":  -3.602
+    },
+    {
+        "name":  "Universitat de les Illes Balears (UIB)",
+        "lat":  39.6361,
+        "lng":  2.6426
+    },
+    {
+        "name":  "Universidad de Castilla-La Mancha (UCLM)",
+        "lat":  38.9941,
+        "lng":  -3.9206
+    },
+    {
+        "name":  "Universidad PolitÃ©cnica de Valencia (UPV)",
+        "lat":  39.482,
+        "lng":  -0.3422
+    },
+    {
+        "name":  "Universidad de CÃ³rdoba (UCo)",
+        "lat":  37.8847,
+        "lng":  -4.7794
+    },
+    {
+        "name":  "Universidad de Salamanca (USAL)",
+        "lat":  40.9608,
+        "lng":  -5.6635
+    },
+    {
+        "name":  "Universidad de Las Palmas de Gran Canaria (ULPGC)",
+        "lat":  28.09973,
+        "lng":  -15.41343
+    },
+    {
+        "name":  "Universidad de Santiago de Compostela (USC)",
+        "lat":  42.8782,
+        "lng":  -8.5448
+    },
+    {
+        "name":  "Universidad PolitÃ©cnica de CataluÃ±a (UPC)",
+        "lat":  41.3891,
+        "lng":  2.1131
+    },
+    {
+        "name":  "Universidad Rovira i Virgili (URV)",
+        "lat":  41.1167,
+        "lng":  1.255
+    },
+    {
+        "name":  "Universidad San Pablo-CEU (UCEU)",
+        "lat":  40.44253,
+        "lng":  -3.71738
+    },
+    {
+        "name":  "Universidad de Vigo (UVigo)",
+        "lat":  42.169557,
+        "lng":  -8.683481
+    },
+    {
+        "name":  "Universidad Europea de Madrid (UEM)",
+        "lat":  40.371831,
+        "lng":  -3.918953
+    },
+    {
+        "name":  "Universidad Europea de Valencia (UEV)",
+        "lat":  39.4697,
+        "lng":  -0.363
+    },
+    {
+        "name":  "Universidad Alfonso X el Sabio (UAX)",
+        "lat":  40.4519,
+        "lng":  -3.9844
+    },
+    {
+        "name":  "Universidad de Cantabria (UC)",
+        "lat":  43.4623,
+        "lng":  -3.8044
+    },
+    {
+        "name":  "Universidad Carlos III de Madrid (UC3M)",
+        "lat":  40.3259,
+        "lng":  -3.727
+    }
+]

@@ -3,21 +3,181 @@ layout: default
 title: Inicio
 ---
 
-<div class="mb-4">
-  <h1 class="fw-bold">Últimas Actividades</h1>
-  <p class="text-muted">Crónicas enviadas por nuestras delegaciones.</p>
-</div>
+{% assign lista = site.actividades | compact | sort: 'fecha' | reverse %}
+{% assign delegaciones = lista | map: 'delegacion' | uniq | sort %}
 
-<div class="row g-4">
-  {% if site.actividades and site.actividades.size > 0 %}
-    {% assign lista = site.actividades | compact | sort: 'fecha' | reverse %}
+<style>
+  .search-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 999px;
+    padding: 0.35rem 0.75rem 0.35rem 1.1rem;
+    transition: all 0.2s ease;
+  }
+
+  .search-wrapper:focus-within {
+    background: #ffffff;
+    border-color: var(--rsef-green);
+    box-shadow: 0 0 0 4px rgba(120, 190, 64, 0.15);
+  }
+
+  .search-wrapper i {
+    color: #94a3b8;
+    font-size: 0.95rem;
+    margin-right: 0.65rem;
+  }
+
+  .search-wrapper input {
+    border: none;
+    background: transparent;
+    outline: none;
+    width: 100%;
+    font-size: 0.95rem;
+    color: #1e293b;
+  }
+
+  .search-wrapper input::placeholder {
+    color: #94a3b8;
+  }
+
+  .search-clear-btn {
+    border: none;
+    background: #e2e8f0;
+    color: #475569;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+
+  .search-clear-btn:hover {
+    background: #cbd5e1;
+    color: #0f172a;
+  }
+
+  .map-card {
+    background: #ffffff;
+    border-radius: 1.25rem;
+    border: 1px solid rgba(15, 23, 42, 0.07);
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+    overflow: hidden;
+  }
+
+  #delegacionesMap {
+    height: 380px;
+    width: 100%;
+    z-index: 1;
+  }
+
+  .rsef-marker {
+    background-color: #78BE40;
+    border: 3px solid #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s ease;
+  }
+
+  .rsef-marker:hover {
+    transform: scale(1.2);
+  }
+</style>
+
+<!-- Hero Section -->
+<section class="hero-section mb-4">
+  <div class="row align-items-center">
+    <div class="col-lg-8">
+      <span class="hero-badge mb-3">
+        <i class="fas fa-atom"></i> Red de Delegaciones GdeE
+      </span>
+      <h1 class="display-5 fw-bold mb-2">Actividades de Delegaciones</h1>
+      <p class="lead text-light opacity-75 mb-0">
+        Crónicas, charlas, talleres y encuentros organizados por las delegaciones locales de estudiantes de física en toda España.
+      </p>
+    </div>
+    <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+      <div class="d-inline-flex align-items-center gap-3 bg-dark bg-opacity-50 border border-secondary border-opacity-25 rounded-4 px-4 py-3">
+        <div class="text-start">
+          <div class="fs-3 fw-bold text-white lh-1">{{ lista.size }}</div>
+          <div class="small text-light opacity-75">Actividades publicadas</div>
+        </div>
+        <div class="vr bg-secondary opacity-50" style="height: 36px;"></div>
+        <div class="text-start">
+          <div class="fs-3 fw-bold text-white lh-1">{{ delegaciones.size }}</div>
+          <div class="small text-light opacity-75">Delegaciones activas</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Interactive Map Section -->
+{% if lista.size > 0 %}
+<section class="map-card mb-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 px-4 py-3 border-bottom bg-light bg-opacity-50">
+    <div>
+      <h5 class="fw-bold mb-0"><i class="fas fa-map-marked-alt text-success me-2"></i>Mapa de Delegaciones Activas</h5>
+      <small class="text-muted">Haz clic en un marcador para ver las actividades de esa delegación</small>
+    </div>
+    <div class="d-flex align-items-center gap-3">
+      <div class="d-flex align-items-center gap-2 small text-muted">
+        <span class="fw-semibold" style="color: #22c55e;">Reciente</span>
+        <span style="display:inline-block; width:72px; height:8px; border-radius:999px; background: linear-gradient(90deg, #22c55e 0%, #2563eb 100%);"></span>
+        <span class="fw-semibold" style="color: #2563eb;">Antigua</span>
+      </div>
+      <span class="badge rounded-pill bg-success bg-opacity-10 text-success px-3 py-2 fw-semibold">
+        {{ delegaciones.size }} {% if delegaciones.size == 1 %}delegación{% else %}delegaciones{% endif %}
+      </span>
+    </div>
+  </div>
+  <div id="delegacionesMap"></div>
+</section>
+{% endif %}
+
+<!-- Filter & Search Bar -->
+{% if lista.size > 0 %}
+<section class="filter-bar mb-4">
+  <div class="row g-3 align-items-center">
+    <div class="col-lg-5">
+      <div class="search-wrapper">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Buscar por título, resumen o delegación..." autocomplete="off">
+        <button type="button" id="clearSearchBtn" class="search-clear-btn d-none" aria-label="Limpiar búsqueda">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+    </div>
+    <div class="col-lg-7 d-flex flex-wrap gap-2 justify-content-lg-end" id="delegacionFilters">
+      <button type="button" class="filter-pill active" data-filter="all">
+        <i class="fas fa-layer-group me-1"></i>Todas
+      </button>
+      {% for del in delegaciones %}
+        <button type="button" class="filter-pill" data-filter="{{ del | downcase }}">{{ del }}</button>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- Activities Grid -->
+<div class="row g-4" id="activitiesGrid">
+  {% if lista.size > 0 %}
     {% for act in lista %}
-      <div class="col-md-6 col-lg-4">
-        <div class="card h-100 shadow-sm border-0">
-          
+      <div class="col-md-6 col-lg-4 activity-item"
+           data-delegacion="{{ act.delegacion | downcase }}"
+           data-search="{{ act.title | downcase }} {{ act.resumen | downcase }} {{ act.delegacion | downcase }}">
+        <article class="card activity-card h-100">
+
           {% if act.fotos and act.fotos.size > 0 %}
-            <div id="carousel-{{ forloop.index }}" class="carousel slide" data-bs-ride="false">
-              <div class="carousel-inner rounded-top">
+            <div id="carousel-{{ forloop.index }}" class="carousel slide position-relative" data-bs-ride="false">
+              <div class="carousel-inner">
                 {% for foto in act.fotos %}
                   <div class="carousel-item {% if forloop.first %}active{% endif %}">
                     <img src="{{ foto | relative_url }}" class="d-block w-100 card-img-carousel" alt="{{ act.title }}" loading="lazy">
@@ -25,6 +185,9 @@ title: Inicio
                 {% endfor %}
               </div>
               {% if act.fotos.size > 1 %}
+                <span class="position-absolute top-0 end-0 m-2 badge bg-dark bg-opacity-75 rounded-pill">
+                  <i class="far fa-images me-1"></i>{{ act.fotos.size }}
+                </span>
                 <button class="carousel-control-prev" type="button" data-bs-target="#carousel-{{ forloop.index }}" data-bs-slide="prev">
                   <span class="carousel-control-prev-icon" aria-hidden="true"></span>
                   <span class="visually-hidden">Anterior</span>
@@ -35,24 +198,223 @@ title: Inicio
                 </button>
               {% endif %}
             </div>
+          {% else %}
+            <div class="card-img-placeholder">
+              <i class="fas fa-calendar-check fa-3x opacity-50"></i>
+            </div>
           {% endif %}
 
-          <div class="card-body d-flex flex-column">
-            <div class="d-flex justify-content-between align-items-center mb-2">
-              <span class="badge bg-primary">{{ act.delegacion }}</span>
-              <small class="text-muted">{{ act.fecha | date: "%d/%m/%Y" }}</small>
+          <div class="card-body d-flex flex-column p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <span class="badge-delegacion">{{ act.delegacion }}</span>
+              <small class="text-muted fw-medium">
+                <i class="far fa-calendar-alt me-1"></i>{{ act.fecha | date: "%d/%m/%Y" }}
+              </small>
             </div>
-            <h5 class="card-title fw-bold">{{ act.title }}</h5>
-            <p class="card-text text-secondary">{{ act.resumen }}</p>
-            <a href="{{ act.url | relative_url }}" class="btn btn-outline-primary mt-auto">Ver actividad completa</a>
+            <h5 class="card-title fw-bold mb-2">{{ act.title }}</h5>
+            <p class="card-text text-secondary small flex-grow-1 mb-4">{{ act.resumen }}</p>
+            <a href="{{ act.url | relative_url }}" class="btn btn-rsef w-100 d-flex align-items-center justify-content-center gap-2 mt-auto">
+              <span>Ver actividad completa</span>
+              <i class="fas fa-arrow-right small"></i>
+            </a>
           </div>
 
-        </div>
+        </article>
       </div>
     {% endfor %}
   {% else %}
     <div class="col-12">
-      <p class="text-muted">Todavía no hay actividades publicadas.</p>
+      <div class="text-center py-5 bg-white rounded-4 border">
+        <i class="far fa-folder-open fa-3x text-muted mb-3"></i>
+        <h5 class="fw-bold">Todavía no hay actividades publicadas</h5>
+        <p class="text-muted mb-0">Cuando las delegaciones envíen sus crónicas aparecerán aquí.</p>
+      </div>
     </div>
   {% endif %}
 </div>
+
+<!-- Empty Search State -->
+<div id="emptyState" class="text-center py-5 bg-white rounded-4 border mt-4 d-none">
+  <i class="fas fa-search fa-2x text-muted mb-3"></i>
+  <h5 class="fw-bold">No se encontraron actividades</h5>
+  <p class="text-muted mb-0">Prueba con otra búsqueda o selecciona otra delegación.</p>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const filterButtons = document.querySelectorAll('.filter-pill');
+    const items = document.querySelectorAll('.activity-item');
+    const emptyState = document.getElementById('emptyState');
+
+    let activeFilter = 'all';
+
+    function filterActivities() {
+      if (!searchInput) return;
+      const query = searchInput.value.trim().toLowerCase();
+      if (clearSearchBtn) {
+        clearSearchBtn.classList.toggle('d-none', query.length === 0);
+      }
+
+      let visibleCount = 0;
+      items.forEach(item => {
+        const delegacion = item.getAttribute('data-delegacion') || '';
+        const text = item.getAttribute('data-search') || '';
+        const matchesFilter = activeFilter === 'all' || delegacion === activeFilter;
+        const matchesSearch = !query || text.includes(query);
+
+        if (matchesFilter && matchesSearch) {
+          item.classList.remove('d-none');
+          visibleCount++;
+        } else {
+          item.classList.add('d-none');
+        }
+      });
+
+      if (emptyState) {
+        emptyState.classList.toggle('d-none', visibleCount > 0);
+      }
+    }
+
+    function setActiveFilter(filterValue) {
+      activeFilter = filterValue;
+      filterButtons.forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-filter') === filterValue);
+      });
+      filterActivities();
+    }
+
+    if (searchInput && items.length > 0) {
+      filterButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          setActiveFilter(btn.getAttribute('data-filter'));
+        });
+      });
+
+      searchInput.addEventListener('input', filterActivities);
+
+      if (clearSearchBtn) {
+        clearSearchBtn.addEventListener('click', () => {
+          searchInput.value = '';
+          filterActivities();
+          searchInput.focus();
+        });
+      }
+    }
+
+    // Interactive Map of Active Delegations
+    const mapEl = document.getElementById('delegacionesMap');
+    if (mapEl && typeof L !== 'undefined') {
+      const map = L.map('delegacionesMap', { scrollWheelZoom: false }).setView([40.0, -3.7], 5.5);
+
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors',
+        maxZoom: 18
+      }).addTo(map);
+
+      setTimeout(() => map.invalidateSize(), 250);
+
+      const activitiesData = [
+        {% for act in lista %}
+        {
+          title: {{ act.title | jsonify }},
+          delegacion: {{ act.delegacion | jsonify }},
+          fecha: {{ act.fecha | date: "%d/%m/%Y" | jsonify }},
+          isoDate: {{ act.fecha | date: "%Y-%m-%d" | jsonify }},
+          url: {{ act.url | relative_url | jsonify }}
+        }{% unless forloop.last %},{% endunless %}
+        {% endfor %}
+      ];
+
+      function getRecencyColor(isoDateStr) {
+        const now = new Date();
+        const actDate = new Date(isoDateStr);
+        const diffDays = Math.max(0, (now - actDate) / (1000 * 60 * 60 * 24));
+        const t = Math.min(1, diffDays / 365); // 0 = reciente (verde), 1 = antigua (azul)
+        const r = Math.round(34 + (37 - 34) * t);
+        const g = Math.round(197 + (99 - 197) * t);
+        const b = Math.round(94 + (235 - 94) * t);
+        return `rgb(${r}, ${g}, ${b})`;
+      }
+
+      // Group activities by delegation
+      const byDelegacion = {};
+      activitiesData.forEach(act => {
+        const key = act.delegacion.trim();
+        if (!byDelegacion[key]) byDelegacion[key] = [];
+        byDelegacion[key].push(act);
+      });
+
+      // Fallback coordinates for cities/delegations not in universities_data.json
+      const fallbackCoords = {
+        'burgos': { lat: 42.3439, lng: -3.6969, name: 'Delegación de Burgos' },
+        'madrid': { lat: 40.4531, lng: -3.7267, name: 'Delegación de Madrid' }
+      };
+
+      const normalize = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+      fetch('{{ "/assets/data/universidades.json" | relative_url }}')
+        .then(res => res.json())
+        .then(universities => {
+          const markers = [];
+
+          Object.entries(byDelegacion).forEach(([delName, acts]) => {
+            const normDel = normalize(delName).replace(/^delegacion\s+/, '').trim();
+            let match = universities.find(u => {
+              const normU = normalize(u.name);
+              return normU.includes(`(${normDel})`) || normU === normDel;
+            });
+            if (!match) {
+              match = universities.find(u => normalize(u.name).includes(normDel) || normDel.includes(normalize(u.name)));
+            }
+            if (!match && fallbackCoords[normDel]) {
+              match = fallbackCoords[normDel];
+            }
+
+            if (match) {
+              const latestIso = acts.map(a => a.isoDate).sort().reverse()[0];
+              const markerColor = getRecencyColor(latestIso);
+
+              const icon = L.divIcon({
+                className: 'rsef-marker-wrapper',
+                html: `<div class="rsef-marker" style="width:18px;height:18px;background-color:${markerColor};"></div>`,
+                iconSize: [18, 18],
+                iconAnchor: [9, 9]
+              });
+
+              const listHtml = acts.map(a =>
+                `<li class="mb-1"><a href="${a.url}" class="text-decoration-none fw-semibold text-dark">${a.title}</a> <span class="text-muted">(${a.fecha})</span></li>`
+              ).join('');
+
+              const popupHtml = `
+                <div style="min-width: 200px;">
+                  <div class="fw-bold text-success mb-1">${delName}</div>
+                  <div class="small text-muted mb-2">${acts.length} ${acts.length === 1 ? 'actividad' : 'actividades'}</div>
+                  <ul class="list-unstyled small mb-2">${listHtml}</ul>
+                  <button type="button" class="btn btn-sm btn-outline-success w-100 filter-from-map" data-del="${delName.toLowerCase()}">
+                    Filtrar en la lista
+                  </button>
+                </div>
+              `;
+
+              const marker = L.marker([match.lat, match.lng], { icon }).addTo(map);
+              marker.bindPopup(popupHtml);
+              markers.push(marker);
+            }
+          });
+
+          map.on('popupopen', function (e) {
+            const btn = e.popup._contentNode.querySelector('.filter-from-map');
+            if (btn) {
+              btn.addEventListener('click', () => {
+                setActiveFilter(btn.getAttribute('data-del'));
+                document.getElementById('activitiesGrid').scrollIntoView({ behavior: 'smooth' });
+              });
+            }
+          });
+        })
+        .catch(err => console.error('Error cargando universidades:', err));
+    }
+  });
+</script>
